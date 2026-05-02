@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stopwatch</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(-45deg,#0f172a,#1e293b,#0ea5e9,#22c55e);
+    background-size:400% 400%;
+    animation: bg 8s infinite alternate;
+    color:white;
+}
+
+@keyframes bg{
+    0%{background-position:0%;}
+    100%{background-position:100%;}
+}
+
+
+.container{
+    text-align:center;
+    background:rgba(255,255,255,0.1);
+    padding:40px;
+    border-radius:20px;
+    backdrop-filter:blur(15px);
+    width:90%;
+    max-width:400px;
+    box-shadow:0 0 20px rgba(0,0,0,0.5);
+}
+
+
+h1{
+    margin-bottom:20px;
+    font-size:28px;
+    background: linear-gradient(to right,#00eaff,#00ff95);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.circle{
+    width:200px;
+    height:200px;
+    border-radius:50%;
+    border:5px solid #00eaff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin:20px auto;
+    box-shadow:0 0 20px #00eaff;
+}
+
+.time{
+    font-size:24px;
+}
+
+
+.buttons button{
+    margin:8px;
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.start{ background:#22c55e; color:black;}
+.pause{ background:#facc15; color:black;}
+.reset{ background:#ef4444; color:white;}
+.lap{ background:#38bdf8; color:black;}
+
+button:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 10px white;
+}
+
+
+.laps{
+    margin-top:15px;
+    max-height:120px;
+    overflow:auto;
+    text-align:left;
+}
+
+.laps li{
+    padding:5px;
+    border-bottom:1px solid #ccc;
+    font-size:13px;
+}
+
+
+@media(max-width:500px){
+    .circle{
+        width:150px;
+        height:150px;
+    }
+
+    .time{
+        font-size:18px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Stopwatch</h1>
+
+    <div class="circle">
+        <div class="time" id="display">00:00:00:00</div>
+    </div>
+
+    <div class="buttons">
+        <button class="start" onclick="start()">Start</button>
+        <button class="pause" onclick="pause()">Pause</button>
+        <button class="reset" onclick="reset()">Reset</button>
+        <button class="lap" onclick="lap()">Lap</button>
+    </div>
+
+    <ul class="laps" id="laps"></ul>
+</div>
+
+<script>
+
+let ms = 0;
+let timer = null;
+
+
+function formatTime(ms){
+    let totalSec = Math.floor(ms/100);
+    let hrs = Math.floor(totalSec/3600);
+    let mins = Math.floor((totalSec%3600)/60);
+    let secs = totalSec%60;
+    let milli = ms%100;
+
+    return `${String(hrs).padStart(2,'0')}:${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}:${String(milli).padStart(2,'0')}`;
+}
+
+
+function update(){
+    ms++;
+    document.getElementById("display").innerText = formatTime(ms);
+}
+
+
+function start(){
+    if(timer) return;
+    timer = setInterval(update,10);
+}
+
+
+function pause(){
+    clearInterval(timer);
+    timer = null;
+}
+
+
+function reset(){
+    clearInterval(timer);
+    timer = null;
+    ms = 0;
+    document.getElementById("display").innerText = "00:00:00:00";
+    document.getElementById("laps").innerHTML="";
+}
+
+
+function lap(){
+    if(ms===0) return;
+    let li = document.createElement("li");
+    li.innerText = "Lap: " + formatTime(ms);
+    document.getElementById("laps").appendChild(li);
+}
+
+</script>
+
+</body>
+</html>
